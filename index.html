@@ -76,39 +76,40 @@ nav {
     linear-gradient(180deg, #050507 0%, #08080e 100%);
 }
 .hero-grid {
-  position: absolute; inset: 0;
+  position: absolute; inset: 0; z-index: 0;
   background-image:
     linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
   background-size: 80px 80px;
-  mask-image: radial-gradient(ellipse 70% 70% at 60% 40%, black, transparent);
 }
 .hero-content {
   max-width: 1300px; margin: 0 auto; width: 100%;
   padding: 8rem 3rem 4rem;
   display: grid; grid-template-columns: 1fr 1fr;
   gap: 5rem; align-items: center;
+  position: relative; z-index: 10;
 }
 .hero-eyebrow {
   font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 2rem;
+  color: #c9a84c; margin-bottom: 2rem;
   display: flex; align-items: center; gap: 1rem;
 }
 .hero-eyebrow::before {
   content: ''; display: block; width: 30px; height: 1px; background: var(--gold); opacity: 0.5;
 }
 .hero-title {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: 'Cormorant Garamond', Georgia, serif;
   font-size: clamp(3.5rem, 6vw, 6rem);
   font-weight: 300; line-height: 1.0;
   letter-spacing: -0.01em;
   margin-bottom: 1.5rem;
+  color: #ffffff;
 }
-.hero-title .line1 { color: #fff; display: block; }
-.hero-title .line2 { color: var(--purple); font-style: italic; display: block; }
-.hero-title .line3 { color: rgba(255,255,255,0.4); font-size: 0.45em; font-family: 'Inter', sans-serif; font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-top: 0.5rem; }
+.hero-title .line1 { color: #ffffff !important; display: block; }
+.hero-title .line2 { color: #8b7cf8 !important; font-style: italic; display: block; }
+.hero-title .line3 { color: rgba(255,255,255,0.5) !important; font-size: 0.45em; font-family: 'Inter', sans-serif; font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-top: 0.5rem; }
 .hero-desc {
-  font-size: 0.95rem; color: var(--muted); line-height: 1.9;
+  font-size: 0.95rem; color: #6b6b80 !important; line-height: 1.9;
   max-width: 420px; margin-bottom: 2.5rem; font-weight: 300;
 }
 .hero-actions { display: flex; gap: 1rem; align-items: center; }
@@ -128,6 +129,22 @@ nav {
 .btn-ghost:hover { color: var(--text); }
 .btn-ghost svg { width: 14px; height: 14px; }
 .hero-tags { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 2rem; }
+.hero-left {
+  display: flex; flex-direction: column;
+}
+.hero-stats {
+  display: flex; align-items: center; gap: 2rem;
+  margin-top: 2.5rem; margin-bottom: 1.5rem;
+  padding: 1.5rem 0; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.hstat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; font-weight: 300; color: #fff; line-height: 1;
+  margin-bottom: 0.2rem;
+}
+.hstat-label { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.hstat-div { width: 1px; height: 36px; background: rgba(255,255,255,0.08); }
+.hero-tags { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
 .htag {
   font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
   color: var(--muted); border: 1px solid var(--border);
@@ -152,9 +169,10 @@ nav {
   pointer-events: none;
 }
 .map-panel iframe {
-  width: 100%; height: 100%; border: none;
+  width: 100%; height: 115%; border: none;
   filter: saturate(0.3) brightness(0.5) contrast(1.1) hue-rotate(220deg);
   pointer-events: none;
+  margin-top: -2%;
 }
 .map-pins {
   position: absolute; inset: 0; z-index: 4; pointer-events: none;
@@ -441,12 +459,12 @@ footer p { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.05em; }
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
   <div class="hero-content">
-    <div>
+    <div class="hero-left">
       <div class="hero-eyebrow">Plataforma Global de Comercio</div>
       <h1 class="hero-title">
         <span class="line1">Markets</span>
         <span class="line2">Maps</span>
-        <span class="line3">El map del comercio</span>
+        <span class="line3">El map de los negocios</span>
       </h1>
       <p class="hero-desc">Vende, descubre y compra en tiempo real usando el mapa como tu tienda global. Un ecosistema vivo donde la ubicación es la herramienta.</p>
       <div class="hero-actions">
@@ -455,6 +473,22 @@ footer p { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.05em; }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M10 8l4 4-4 4"/></svg>
           Ver cómo funciona
         </button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat">
+          <div class="hstat-num">Global</div>
+          <div class="hstat-label">Alcance desde el día 1</div>
+        </div>
+        <div class="hstat-div"></div>
+        <div class="hstat">
+          <div class="hstat-num">4</div>
+          <div class="hstat-label">Tipos de perfil</div>
+        </div>
+        <div class="hstat-div"></div>
+        <div class="hstat">
+          <div class="hstat-num">Real</div>
+          <div class="hstat-label">Tiempo real</div>
+        </div>
       </div>
       <div class="hero-tags">
         <span class="htag">Marketplace</span>
