@@ -1,2 +1,2 @@
 # marketsmaps
-El Google Maps del comercio humano
+El Maps del comercio
