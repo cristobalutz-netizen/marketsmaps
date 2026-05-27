@@ -3,356 +3,645 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MarketsMaps — El Google Maps del Comercio Humano</title>
-<meta name="description" content="Plataforma global de comercio. Vende, descubre y compra en tiempo real usando el mapa como tu tienda global.">
-<meta property="og:title" content="MarketsMaps — El Google Maps del Comercio Humano">
-<meta property="og:description" content="Vende, descubre y compra en tiempo real usando el mapa como tu tienda global.">
-<meta property="og:type" content="website">
+<title>MarketsMaps — El Map del Comercio</title>
+<meta name="description" content="El map del comercio. Vende, descubre y compra en tiempo real usando el mapa como tu tienda global.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  :root {
-    --dark: #0d1117;
-    --dark2: #161b27;
-    --dark3: #1e2535;
-    --purple: #7c6ff7;
-    --purple-light: #a89fff;
-    --cyan: #00d4ff;
-    --green: #00e5a0;
-    --pink: #ff6b8a;
-    --text: #e8eaf0;
-    --muted: #8892a4;
-    --border: rgba(124,111,247,0.2);
-  }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--dark);
-    color: var(--text);
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    padding: 1rem 2rem;
-    display: flex; align-items: center; justify-content: space-between;
-    background: rgba(13,17,23,0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-  .logo { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
-  .logo span:first-child { color: #fff; }
-  .logo span:last-child { color: var(--purple); }
-  .nav-links { display: flex; gap: 2rem; }
-  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--text); }
-  .nav-cta {
-    background: var(--purple); color: #fff; border: none;
-    padding: 0.5rem 1.2rem; border-radius: 8px; font-size: 0.9rem;
-    cursor: pointer; font-weight: 500; transition: opacity 0.2s;
-  }
-  .nav-cta:hover { opacity: 0.85; }
-  .hero {
-    min-height: 100vh; display: flex; align-items: center;
-    position: relative; overflow: hidden;
-    padding: 6rem 2rem 4rem;
-  }
-  .hero-bg {
-    position: absolute; inset: 0; pointer-events: none;
-    background:
-      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(124,111,247,0.12) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(0,212,255,0.08) 0%, transparent 60%);
-  }
-  .hero-content { max-width: 1100px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    background: rgba(124,111,247,0.1); border: 1px solid rgba(124,111,247,0.3);
-    padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.78rem;
-    color: var(--purple-light); letter-spacing: 0.08em; text-transform: uppercase;
-    margin-bottom: 1.5rem;
-  }
-  .pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); animation: pulse 2s infinite; display: inline-block; }
-  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.4)} }
-  h1 { font-size: clamp(2.8rem, 5vw, 4.2rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 1.2rem; }
-  h1 .white { color: #fff; }
-  h1 .purple { color: var(--purple); }
-  .hero-sub { font-size: 1.15rem; color: var(--muted); margin-bottom: 2rem; line-height: 1.7; max-width: 480px; }
-  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
-  .btn-primary {
-    background: var(--purple); color: #fff; padding: 0.85rem 1.8rem;
-    border-radius: 10px; border: none; font-size: 1rem; font-weight: 600;
-    cursor: pointer; transition: transform 0.15s, opacity 0.2s; text-decoration: none; display: inline-block;
-  }
-  .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
-  .btn-secondary {
-    background: transparent; color: var(--text);
-    padding: 0.85rem 1.8rem; border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.15); font-size: 1rem;
-    cursor: pointer; transition: border-color 0.2s, transform 0.15s; text-decoration: none; display: inline-block;
-  }
-  .btn-secondary:hover { border-color: var(--purple); transform: translateY(-2px); }
-  .hero-tags { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.5rem; }
-  .tag {
-    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
-    padding: 0.3rem 0.8rem; border-radius: 6px; font-size: 0.8rem; color: var(--muted);
-  }
-  .map-mockup {
-    background: var(--dark2); border-radius: 16px;
-    border: 1px solid var(--border); overflow: hidden;
-    position: relative; height: 380px;
-  }
-  .map-grid {
-    position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(124,111,247,0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(124,111,247,0.06) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-  .map-search {
-    position: absolute; top: 16px; left: 16px; right: 70px;
-    background: rgba(13,17,23,0.9); border: 1px solid var(--border);
-    border-radius: 10px; padding: 0.6rem 1rem;
-    display: flex; align-items: center; gap: 0.5rem;
-    font-size: 0.85rem; color: var(--muted);
-  }
-  .live-badge {
-    position: absolute; top: 16px; right: 16px;
-    background: var(--purple); color: #fff; border-radius: 8px;
-    padding: 0.5rem 0.9rem; font-size: 0.8rem; font-weight: 600;
-    display: flex; align-items: center; gap: 0.4rem;
-  }
-  .pin { position: absolute; display: flex; flex-direction: column; align-items: center; animation: float 3s ease-in-out infinite; }
-  .pin:nth-child(odd) { animation-delay: 1.5s; }
-  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
-  .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.3); }
-  .pin-label {
-    background: rgba(13,17,23,0.9); border: 1px solid var(--border);
-    padding: 3px 8px; border-radius: 6px; font-size: 0.7rem;
-    white-space: nowrap; margin-bottom: 4px; color: var(--text);
-  }
-  .ring { position: absolute; border-radius: 50%; border: 1px solid; opacity: 0.2; transform: translate(-50%,-50%); pointer-events: none; }
-  .card-popup {
-    position: absolute; bottom: 16px; left: 16px;
-    background: var(--dark3); border: 1px solid var(--border);
-    border-radius: 12px; padding: 12px 16px; width: 200px;
-  }
-  .card-popup-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; }
-  .card-popup-name { font-size: 0.85rem; font-weight: 600; }
-  .card-popup-sub { font-size: 0.72rem; color: var(--muted); }
-  .online-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; margin-right: 4px; }
-  section { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
-  .section-label { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); font-weight: 600; margin-bottom: 0.8rem; }
-  h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1rem; }
-  .section-desc { color: var(--muted); font-size: 1.05rem; max-width: 600px; margin-bottom: 3rem; line-height: 1.7; }
-  .problem-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-  .problem-card { background: var(--dark2); border-radius: 14px; padding: 1.5rem; border: 1px solid; position: relative; overflow: hidden; }
-  .problem-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
-  .p1 { border-color: rgba(255,107,138,0.25); } .p1::before { background: var(--pink); }
-  .p2 { border-color: rgba(124,111,247,0.25); } .p2::before { background: var(--purple); }
-  .p3 { border-color: rgba(0,212,255,0.25); } .p3::before { background: var(--cyan); }
-  .p4 { border-color: rgba(0,229,160,0.25); } .p4::before { background: var(--green); }
-  .problem-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
-  .problem-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
-  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
-  .feature-card { background: var(--dark2); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; transition: border-color 0.2s, transform 0.2s; }
-  .feature-card:hover { border-color: rgba(124,111,247,0.5); transform: translateY(-3px); }
-  .feature-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 1rem; }
-  .feature-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
-  .feature-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
-  .steps::before { content: ''; position: absolute; top: 28px; left: 12%; right: 12%; height: 1px; background: linear-gradient(90deg, var(--purple), var(--cyan), var(--green), var(--pink)); opacity: 0.4; }
-  .step { padding: 1.5rem 1rem; position: relative; }
-  .step-num { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 800; margin-bottom: 1rem; border: 2px solid; position: relative; background: var(--dark); }
-  .s1 .step-num { color: var(--purple); border-color: var(--purple); }
-  .s2 .step-num { color: var(--cyan); border-color: var(--cyan); }
-  .s3 .step-num { color: var(--green); border-color: var(--green); }
-  .s4 .step-num { color: var(--pink); border-color: var(--pink); }
-  .step h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
-  .step p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
-  .eco-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
-  .eco-card { border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); transition: transform 0.2s; }
-  .eco-card:hover { transform: translateY(-4px); }
-  .eco-header { padding: 2rem 1.5rem 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
-  .eco-body { padding: 0 1.5rem 1.5rem; background: var(--dark2); }
-  .eco-badge { font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 5px; display: inline-block; margin-bottom: 0.6rem; }
-  .eco-card h3 { font-size: 0.92rem; font-weight: 700; margin-bottom: 0.4rem; }
-  .eco-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
-  .e1 .eco-header { background: rgba(124,111,247,0.15); } .e1 .eco-badge { background: rgba(124,111,247,0.2); color: var(--purple-light); }
-  .e2 .eco-header { background: rgba(0,229,160,0.12); } .e2 .eco-badge { background: rgba(0,229,160,0.15); color: var(--green); }
-  .e3 .eco-header { background: rgba(0,212,255,0.12); } .e3 .eco-badge { background: rgba(0,212,255,0.15); color: var(--cyan); }
-  .e4 .eco-header { background: rgba(255,107,138,0.12); } .e4 .eco-badge { background: rgba(255,107,138,0.15); color: var(--pink); }
-  .tech-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-bottom: 1.5rem; }
-  .tech-card { background: var(--dark2); border-radius: 14px; padding: 1.5rem; border-top: 2px solid; }
-  .t1{border-color:var(--purple);} .t2{border-color:var(--cyan);} .t3{border-color:var(--pink);} .t4{border-color:var(--green);}
-  .tech-card h3 { font-size: 0.88rem; font-weight: 700; margin-bottom: 0.8rem; }
-  .tech-card ul { list-style: none; }
-  .tech-card li { font-size: 0.8rem; color: var(--muted); padding: 0.25rem 0; }
-  .tech-card li::before { content: '·'; margin-right: 6px; color: var(--text); }
-  .tech-future { background: var(--dark2); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.5rem; display: flex; align-items: center; gap: 0.8rem; font-size: 0.85rem; color: var(--muted); }
-  .cta-section { text-align: center; padding: 6rem 2rem; background: linear-gradient(180deg, transparent, rgba(124,111,247,0.05)); }
-  .cta-inner { max-width: 600px; margin: 0 auto; }
-  .cta-section h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
-  .cta-section p { color: var(--muted); margin-bottom: 2rem; font-size: 1rem; }
-  .email-form { display: flex; gap: 0.6rem; max-width: 420px; margin: 0 auto; }
-  .email-input { flex: 1; background: var(--dark2); border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem 1rem; color: var(--text); font-size: 0.9rem; outline: none; }
-  .email-input:focus { border-color: var(--purple); }
-  .email-input::placeholder { color: var(--muted); }
-  .cta-domain { margin-top: 1.5rem; font-size: 0.85rem; color: var(--muted); }
-  .cta-domain strong { color: var(--purple-light); }
-  footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; color: var(--muted); font-size: 0.82rem; }
-  footer .logo { font-size: 1.1rem; margin-bottom: 0.5rem; display: block; }
-  @media (max-width: 768px) {
-    .hero-content { grid-template-columns: 1fr; }
-    .map-mockup { height: 260px; }
-    .problem-grid, .features-grid, .eco-grid, .tech-grid { grid-template-columns: 1fr; }
-    .steps { grid-template-columns: 1fr 1fr; }
-    .steps::before { display: none; }
-    .nav-links { display: none; }
-  }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --black: #050507;
+  --dark: #0a0a0f;
+  --dark2: #111118;
+  --dark3: #18181f;
+  --purple: #8b7cf8;
+  --purple-dim: rgba(139,124,248,0.15);
+  --cyan: #5de0e6;
+  --gold: #c9a84c;
+  --gold-dim: rgba(201,168,76,0.12);
+  --text: #e8e8f0;
+  --muted: #6b6b80;
+  --border: rgba(255,255,255,0.06);
+  --border-gold: rgba(201,168,76,0.2);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--black);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  padding: 1.5rem 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(5,5,7,0.7);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 300; letter-spacing: 0.15em;
+  color: #fff;
+}
+.nav-logo em { color: var(--purple); font-style: italic; }
+.nav-links { display: flex; gap: 2.5rem; }
+.nav-links a {
+  font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none; transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--gold); background: transparent;
+  border: 1px solid var(--border-gold);
+  padding: 0.6rem 1.5rem; cursor: pointer; transition: all 0.3s;
+}
+.nav-cta:hover { background: var(--gold-dim); color: #e8c96a; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh; position: relative;
+  display: flex; align-items: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 60% 40%, rgba(139,124,248,0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 50% at 10% 90%, rgba(93,224,230,0.04) 0%, transparent 50%),
+    linear-gradient(180deg, #050507 0%, #08080e 100%);
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 70% 70% at 60% 40%, black, transparent);
+}
+.hero-content {
+  max-width: 1300px; margin: 0 auto; width: 100%;
+  padding: 8rem 3rem 4rem;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+}
+.hero-eyebrow {
+  font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 2rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.hero-eyebrow::before {
+  content: ''; display: block; width: 30px; height: 1px; background: var(--gold); opacity: 0.5;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 6vw, 6rem);
+  font-weight: 300; line-height: 1.0;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+}
+.hero-title .line1 { color: #fff; display: block; }
+.hero-title .line2 { color: var(--purple); font-style: italic; display: block; }
+.hero-title .line3 { color: rgba(255,255,255,0.4); font-size: 0.45em; font-family: 'Inter', sans-serif; font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-top: 0.5rem; }
+.hero-desc {
+  font-size: 0.95rem; color: var(--muted); line-height: 1.9;
+  max-width: 420px; margin-bottom: 2.5rem; font-weight: 300;
+}
+.hero-actions { display: flex; gap: 1rem; align-items: center; }
+.btn-gold {
+  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+  background: transparent; color: var(--gold);
+  border: 1px solid var(--border-gold);
+  padding: 1rem 2.2rem; cursor: pointer; transition: all 0.3s;
+}
+.btn-gold:hover { background: var(--gold-dim); }
+.btn-ghost {
+  font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+  background: transparent; color: var(--muted);
+  border: none; padding: 1rem 1rem; cursor: pointer; transition: color 0.3s;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.btn-ghost:hover { color: var(--text); }
+.btn-ghost svg { width: 14px; height: 14px; }
+.hero-tags { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 2rem; }
+.htag {
+  font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--muted); border: 1px solid var(--border);
+  padding: 0.3rem 0.8rem;
+}
+
+/* MAP PANEL */
+.map-panel {
+  position: relative; height: 480px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.map-panel::before {
+  content: ''; position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(135deg, rgba(139,124,248,0.06), rgba(93,224,230,0.03));
+  pointer-events: none;
+}
+.map-panel::after {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 60px; z-index: 3;
+  background: linear-gradient(180deg, rgba(5,5,7,0.6), transparent);
+  pointer-events: none;
+}
+.map-panel iframe {
+  width: 100%; height: 100%; border: none;
+  filter: saturate(0.3) brightness(0.5) contrast(1.1) hue-rotate(220deg);
+  pointer-events: none;
+}
+.map-pins {
+  position: absolute; inset: 0; z-index: 4; pointer-events: none;
+}
+.mp {
+  position: absolute; display: flex; flex-direction: column; align-items: center;
+  animation: mfloat 4s ease-in-out infinite;
+}
+.mp:nth-child(2){animation-delay:1s;}
+.mp:nth-child(3){animation-delay:2s;}
+.mp:nth-child(4){animation-delay:3s;}
+@keyframes mfloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+.mp-label {
+  background: rgba(5,5,7,0.9); border: 1px solid var(--border-gold);
+  padding: 4px 10px; font-size: 0.65rem; letter-spacing: 0.1em;
+  white-space: nowrap; margin-bottom: 5px; color: var(--gold);
+  text-transform: uppercase;
+}
+.mp-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  box-shadow: 0 0 12px currentColor;
+}
+.map-info {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 5;
+  background: linear-gradient(0deg, rgba(5,5,7,0.98) 0%, transparent 100%);
+  padding: 2rem 1.5rem 1.5rem;
+  display: flex; align-items: flex-end; justify-content: space-between;
+}
+.map-seller { display: flex; align-items: center; gap: 0.8rem; }
+.seller-avt {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--border-gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 500;
+  background: rgba(201,168,76,0.1); color: var(--gold);
+}
+.seller-name { font-size: 0.82rem; font-weight: 500; color: var(--text); }
+.seller-sub { font-size: 0.68rem; color: var(--muted); letter-spacing: 0.05em; }
+.seller-online {
+  font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: #00e5a0; display: flex; align-items: center; gap: 0.4rem;
+}
+.odot { width: 5px; height: 5px; border-radius: 50%; background: #00e5a0; animation: pulse 2s infinite; display: inline-block; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.map-stat { text-align: right; }
+.map-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--purple); }
+.map-stat-label { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+/* ─── DIVIDER ─── */
+.divider {
+  max-width: 1300px; margin: 0 auto;
+  padding: 0 3rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ─── SECTION ─── */
+.section { padding: 7rem 3rem; max-width: 1300px; margin: 0 auto; }
+.sec-label {
+  font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.2rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.sec-label::before { content:''; display:block; width:20px; height:1px; background:var(--gold); opacity:0.5; }
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 300; line-height: 1.1; margin-bottom: 1rem;
+  color: #fff;
+}
+h2 em { color: var(--purple); font-style: italic; }
+.sec-desc { font-size: 0.92rem; color: var(--muted); max-width: 560px; margin-bottom: 4rem; line-height: 1.9; font-weight: 300; }
+
+/* PROBLEM */
+.prob-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); }
+.prob-card {
+  background: var(--dark); padding: 2.5rem;
+  transition: background 0.3s;
+}
+.prob-card:hover { background: var(--dark2); }
+.prob-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; font-weight: 300;
+  color: rgba(255,255,255,0.06); margin-bottom: 1rem; line-height: 1;
+}
+.prob-card h3 { font-size: 0.92rem; font-weight: 500; margin-bottom: 0.6rem; letter-spacing: 0.02em; }
+.prob-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.8; font-weight: 300; }
+.prob-accent { width: 20px; height: 1px; margin-bottom: 1.5rem; }
+
+/* FEATURES */
+.feat-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.feat-left h2 { margin-bottom: 1rem; }
+.feat-list { display: flex; flex-direction: column; gap: 0; margin-top: 3rem; }
+.feat-item {
+  display: flex; gap: 1.5rem; padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: padding-left 0.3s;
+}
+.feat-item:hover { padding-left: 0.5rem; }
+.feat-item:first-child { border-top: 1px solid var(--border); }
+.feat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem; color: var(--purple); opacity: 0.6;
+  min-width: 24px; margin-top: 0.1rem;
+}
+.feat-text h3 { font-size: 0.88rem; font-weight: 500; margin-bottom: 0.3rem; }
+.feat-text p { font-size: 0.78rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+/* STEPS */
+.steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.step-card {
+  padding: 2.5rem 2rem; border-right: 1px solid var(--border);
+  position: relative;
+}
+.step-card:last-child { border-right: none; }
+.step-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+}
+.sc1::before{background:linear-gradient(90deg,transparent,var(--purple),transparent);}
+.sc2::before{background:linear-gradient(90deg,transparent,var(--cyan),transparent);}
+.sc3::before{background:linear-gradient(90deg,transparent,#00e5a0,transparent);}
+.sc4::before{background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.step-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem; font-weight: 300; line-height: 1;
+  margin-bottom: 1rem;
+}
+.sc1 .step-n{color:var(--purple);}
+.sc2 .step-n{color:var(--cyan);}
+.sc3 .step-n{color:#00e5a0;}
+.sc4 .step-n{color:var(--gold);}
+.step-card h3 { font-size: 0.85rem; font-weight: 500; margin-bottom: 0.5rem; letter-spacing: 0.05em; }
+.step-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.8; font-weight: 300; }
+
+/* ECO */
+.eco-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); margin-top: 3rem; }
+.eco-card {
+  background: var(--dark); padding: 2.5rem 2rem;
+  transition: background 0.3s; position: relative; overflow: hidden;
+}
+.eco-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+}
+.ec1::before{background:var(--purple);}
+.ec2::before{background:#00e5a0;}
+.ec3::before{background:var(--cyan);}
+.ec4::before{background:var(--gold);}
+.eco-card:hover { background: var(--dark2); }
+.eco-icon { font-size: 1.8rem; margin-bottom: 1.5rem; }
+.eco-badge {
+  font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+  border: 1px solid; padding: 0.2rem 0.6rem; display: inline-block; margin-bottom: 0.8rem;
+}
+.ec1 .eco-badge{color:var(--purple);border-color:rgba(139,124,248,0.3);}
+.ec2 .eco-badge{color:#00e5a0;border-color:rgba(0,229,160,0.3);}
+.ec3 .eco-badge{color:var(--cyan);border-color:rgba(93,224,230,0.3);}
+.ec4 .eco-badge{color:var(--gold);border-color:var(--border-gold);}
+.eco-card h3 { font-size: 0.88rem; font-weight: 500; margin-bottom: 0.5rem; }
+.eco-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+/* TECH */
+.tech-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 1.5rem; }
+.tech-card {
+  background: var(--dark2); padding: 2rem;
+  border: 1px solid var(--border); position: relative; overflow: hidden;
+}
+.tech-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+}
+.tc1::after{background:var(--purple);}
+.tc2::after{background:var(--cyan);}
+.tc3::after{background:#ff6b8a;}
+.tc4::after{background:#00e5a0;}
+.tech-card h3 {
+  font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+  margin-bottom: 1.2rem; font-weight: 500;
+}
+.tc1 h3{color:var(--purple);}
+.tc2 h3{color:var(--cyan);}
+.tc3 h3{color:#ff6b8a;}
+.tc4 h3{color:#00e5a0;}
+.tech-card ul { list-style: none; }
+.tech-card li { font-size: 0.78rem; color: var(--muted); padding: 0.3rem 0; font-weight: 300; display: flex; align-items: center; gap: 0.5rem; }
+.tech-card li::before { content:''; width:3px; height:3px; border-radius:50%; background:var(--muted); display:block; opacity:0.5; }
+.tech-future {
+  border: 1px solid var(--border); padding: 1.2rem 1.8rem;
+  display: flex; align-items: center; gap: 1rem;
+  font-size: 0.78rem; color: var(--muted); font-weight: 300;
+}
+
+/* CTA */
+.cta-section {
+  padding: 8rem 3rem;
+  text-align: center;
+  background: linear-gradient(180deg, transparent, rgba(139,124,248,0.04), transparent);
+  position: relative;
+}
+.cta-section::before {
+  content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 1px; height: 80px; background: linear-gradient(180deg, transparent, var(--border-gold));
+}
+.cta-inner { max-width: 560px; margin: 0 auto; }
+.cta-section h2 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1rem; }
+.cta-section p { color: var(--muted); margin-bottom: 3rem; font-size: 0.9rem; font-weight: 300; line-height: 1.8; }
+.form-stack { display: flex; flex-direction: column; gap: 0.8rem; max-width: 420px; margin: 0 auto; }
+.form-row { display: flex; gap: 0; }
+.f-input {
+  flex: 1; background: var(--dark2); border: 1px solid var(--border);
+  border-right: none; padding: 0.9rem 1.2rem;
+  color: var(--text); font-size: 0.85rem; outline: none;
+  font-family: 'Inter', sans-serif; font-weight: 300;
+  transition: border-color 0.3s;
+}
+.f-input:focus { border-color: rgba(139,124,248,0.4); }
+.f-input::placeholder { color: var(--muted); }
+.f-name {
+  width: 100%; background: var(--dark2); border: 1px solid var(--border);
+  padding: 0.9rem 1.2rem; color: var(--text); font-size: 0.85rem;
+  outline: none; font-family: 'Inter', sans-serif; font-weight: 300;
+  transition: border-color 0.3s; margin-bottom: 0;
+}
+.f-name:focus { border-color: rgba(139,124,248,0.4); }
+.f-name::placeholder { color: var(--muted); }
+.btn-submit {
+  background: var(--purple); color: #fff;
+  border: 1px solid var(--purple);
+  padding: 0.9rem 1.5rem; cursor: pointer;
+  font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+  font-family: 'Inter', sans-serif; transition: opacity 0.3s; white-space: nowrap;
+}
+.btn-submit:hover { opacity: 0.85; }
+.form-success {
+  display: none; border: 1px solid rgba(0,229,160,0.2);
+  padding: 1rem; color: #00e5a0; font-size: 0.82rem; margin-top: 0.5rem;
+  font-weight: 300; letter-spacing: 0.02em;
+}
+.cta-domain { margin-top: 2rem; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+.cta-domain strong { color: var(--purple); }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2.5rem 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.f-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 300; letter-spacing: 0.1em;
+}
+.f-logo em { color: var(--purple); font-style: italic; }
+footer p { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.05em; }
+
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero-content { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 3rem; }
+  .map-panel { height: 300px; }
+  .section { padding: 5rem 1.5rem; }
+  .prob-grid, .eco-grid, .tech-grid { grid-template-columns: 1fr; }
+  .feat-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .step-card { border-right: none; border-bottom: 1px solid var(--border); }
+  footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+  .form-row { flex-direction: column; }
+  .f-input { border-right: 1px solid var(--border); }
+}
 </style>
 </head>
 <body>
 
+<!-- NAV -->
 <nav>
-  <div class="logo"><span>Markets</span><span>Maps</span></div>
+  <div class="nav-logo">Markets<em>Maps</em></div>
   <div class="nav-links">
-    <a href="#problema">El Problema</a>
+    <a href="#problema">Problema</a>
     <a href="#solucion">Solución</a>
     <a href="#ecosistema">Ecosistema</a>
     <a href="#tech">Tecnología</a>
   </div>
-  <button class="nav-cta" onclick="document.querySelector('.email-input').focus(); document.querySelector('.cta-section').scrollIntoView({behavior:'smooth'})">Únete a la beta</button>
+  <button class="nav-cta" onclick="document.querySelector('.cta-section').scrollIntoView({behavior:'smooth'})">Unirse a la beta</button>
 </nav>
 
+<!-- HERO -->
 <div class="hero">
   <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
   <div class="hero-content">
     <div>
-      <div class="hero-badge"><span class="pulse"></span> Plataforma Global de Comercio</div>
-      <h1>
-        <span class="white">Markets</span><span class="purple">Maps</span><br>
-        <span style="font-size:0.55em;color:#8892a4;font-weight:400;">El Google Maps del comercio humano</span>
+      <div class="hero-eyebrow">Plataforma Global de Comercio</div>
+      <h1 class="hero-title">
+        <span class="line1">Markets</span>
+        <span class="line2">Maps</span>
+        <span class="line3">El map del comercio</span>
       </h1>
-      <p class="hero-sub">Vende, descubre y compra en tiempo real usando el mapa como tu tienda global.</p>
-      <div class="hero-buttons">
-        <button class="btn-primary" onclick="document.querySelector('.cta-section').scrollIntoView({behavior:'smooth'})">Únete a la beta →</button>
-        <button class="btn-secondary" onclick="document.querySelector('#solucion').scrollIntoView({behavior:'smooth'})">Ver cómo funciona</button>
+      <p class="hero-desc">Vende, descubre y compra en tiempo real usando el mapa como tu tienda global. Un ecosistema vivo donde la ubicación es la herramienta.</p>
+      <div class="hero-actions">
+        <button class="btn-gold" onclick="document.querySelector('.cta-section').scrollIntoView({behavior:'smooth'})">Unirse a la beta</button>
+        <button class="btn-ghost" onclick="document.querySelector('#solucion').scrollIntoView({behavior:'smooth'})">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M10 8l4 4-4 4"/></svg>
+          Ver cómo funciona
+        </button>
       </div>
       <div class="hero-tags">
-        <span class="tag">Marketplace</span>
-        <span class="tag">Geolocalización</span>
-        <span class="tag">Tiempo Real</span>
-        <span class="tag">Global</span>
+        <span class="htag">Marketplace</span>
+        <span class="htag">Geolocalización</span>
+        <span class="htag">Tiempo Real</span>
+        <span class="htag">Global</span>
       </div>
     </div>
-    <div class="map-mockup">
-      <div class="map-grid"></div>
-      <div class="map-search">
-        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        Busca cerca de ti...
+
+    <!-- MAP -->
+    <div class="map-panel">
+      <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-180,-85,180,85&layer=mapnik" title="Mapa MarketsMaps" scrolling="no"></iframe>
+      <div class="map-pins">
+        <div class="mp" style="left:25%;top:28%;"><div class="mp-label">🎨 Artesano</div><div class="mp-dot" style="color:#ff6b8a;background:#ff6b8a;"></div></div>
+        <div class="mp" style="left:50%;top:18%;"><div class="mp-label">🏪 Tienda</div><div class="mp-dot" style="color:#00e5a0;background:#00e5a0;"></div></div>
+        <div class="mp" style="left:68%;top:40%;"><div class="mp-label">🎵 Digital</div><div class="mp-dot" style="color:var(--purple);background:var(--purple);"></div></div>
+        <div class="mp" style="left:38%;top:50%;"><div class="mp-label">💼 Empresa</div><div class="mp-dot" style="color:var(--gold);background:var(--gold);"></div></div>
       </div>
-      <div class="live-badge"><span class="pulse"></span> Live</div>
-      <div class="ring" style="width:100px;height:100px;left:38%;top:48%;border-color:#ff6b8a;"></div>
-      <div class="ring" style="width:70px;height:70px;left:38%;top:48%;border-color:#ff6b8a;opacity:0.25;"></div>
-      <div class="ring" style="width:90px;height:90px;left:62%;top:38%;border-color:#7c6ff7;"></div>
-      <div class="pin" style="left:33%;top:30%;"><div class="pin-label">🎨 Carlos · Artesano</div><div class="pin-dot" style="background:#ff6b8a;"></div></div>
-      <div class="pin" style="left:57%;top:22%;"><div class="pin-label">🏪 Tienda Marta</div><div class="pin-dot" style="background:#00e5a0;"></div></div>
-      <div class="pin" style="left:68%;top:42%;"><div class="pin-label">🎵 Beat Studio</div><div class="pin-dot" style="background:#7c6ff7;"></div></div>
-      <div class="pin" style="left:45%;top:52%;"><div class="pin-label" style="background:rgba(0,212,255,0.15);border-color:rgba(0,212,255,0.3);color:#00d4ff;">12+</div><div class="pin-dot" style="background:#00d4ff;width:18px;height:18px;"></div></div>
-      <div class="card-popup">
-        <div class="card-popup-header">
-          <div class="avatar" style="background:rgba(255,107,138,0.2);color:#ff6b8a;">C</div>
-          <div><div class="card-popup-name">Carlos Mendoza</div><div class="card-popup-sub"><span class="online-dot"></span>Online · 4.9 ⭐</div></div>
+      <div class="map-info">
+        <div class="map-seller">
+          <div class="seller-avt">C</div>
+          <div>
+            <div class="seller-name">Carlos Mendoza</div>
+            <div class="seller-sub">Artesano · 4.9 ★</div>
+            <div class="seller-online"><span class="odot"></span> En línea</div>
+          </div>
         </div>
-        <div style="font-size:0.75rem;color:#a89fff;">12 productos activos</div>
+        <div class="map-stat">
+          <div class="map-stat-num">Beta</div>
+          <div class="map-stat-label">acceso anticipado</div>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
-<section id="problema">
-  <div class="section-label">El Problema</div>
-  <h2>El comercio local está<br>desconectado del mundo</h2>
-  <p class="section-desc">Millones de vendedores sin visibilidad digital real. Sin un ecosistema unificado que los conecte con sus compradores.</p>
-  <div class="problem-grid">
-    <div class="problem-card p1"><h3>Vendedores invisibles</h3><p>Millones de artesanos y emprendedores sin presencia digital real ni forma de llegar a sus clientes.</p></div>
-    <div class="problem-card p2"><h3>Descubrimiento imposible</h3><p>No existe una forma visual e intuitiva de explorar el comercio local cercano a ti.</p></div>
-    <div class="problem-card p3"><h3>Plataformas fragmentadas</h3><p>Instagram, WhatsApp, marketplaces separados. Sin un ecosistema unificado que conecte todo.</p></div>
-    <div class="problem-card p4"><h3>Sin contexto geográfico</h3><p>Buscar productos cerca es lento, tedioso y poco confiable. La ubicación no existe como herramienta.</p></div>
+<div class="divider"></div>
+
+<!-- PROBLEMA -->
+<section class="section" id="problema">
+  <div class="sec-label">El Problema</div>
+  <h2>El comercio local está<br><em>desconectado del mundo</em></h2>
+  <p class="sec-desc">Millones de vendedores sin visibilidad digital real. Sin un ecosistema unificado que los conecte con sus compradores.</p>
+  <div class="prob-grid">
+    <div class="prob-card">
+      <div class="prob-num">01</div>
+      <div class="prob-accent" style="background:#ff6b8a;"></div>
+      <h3>Vendedores invisibles</h3>
+      <p>Millones de artesanos y emprendedores sin presencia digital real ni forma de llegar a sus clientes.</p>
+    </div>
+    <div class="prob-card">
+      <div class="prob-num">02</div>
+      <div class="prob-accent" style="background:var(--purple);"></div>
+      <h3>Descubrimiento imposible</h3>
+      <p>No existe una forma visual e intuitiva de explorar el comercio local cercano a ti.</p>
+    </div>
+    <div class="prob-card">
+      <div class="prob-num">03</div>
+      <div class="prob-accent" style="background:var(--cyan);"></div>
+      <h3>Plataformas fragmentadas</h3>
+      <p>Instagram, WhatsApp, marketplaces separados. Sin un ecosistema unificado que conecte todo.</p>
+    </div>
+    <div class="prob-card">
+      <div class="prob-num">04</div>
+      <div class="prob-accent" style="background:#00e5a0;"></div>
+      <h3>Sin contexto geográfico</h3>
+      <p>Buscar productos cerca es lento, tedioso y poco confiable. La ubicación no existe como herramienta.</p>
+    </div>
   </div>
 </section>
 
-<section id="solucion">
-  <div class="section-label">La Solución</div>
-  <h2>El mapa como<br><span style="color:#7c6ff7;">tienda global</span></h2>
-  <p class="section-desc">Un mapa mundial interactivo donde cualquier persona puede vender, descubrir y comprar productos físicos y digitales usando la ubicación como herramienta principal.</p>
-  <div class="features-grid">
-    <div class="feature-card"><div class="feature-icon" style="background:rgba(124,111,247,0.15);">📍</div><h3>Mapa en tiempo real</h3><p>Ve vendedores activos en vivo con burbujas, pines y heatmaps de actividad comercial.</p></div>
-    <div class="feature-card"><div class="feature-icon" style="background:rgba(0,212,255,0.12);">🏪</div><h3>Perfiles y catálogos</h3><p>Perfil completo con catálogo de productos, fotos, historia del creador y reputación.</p></div>
-    <div class="feature-card"><div class="feature-icon" style="background:rgba(0,229,160,0.12);">💬</div><h3>Chat instantáneo</h3><p>Negocia precio, coordina entrega y solicita más información sin salir del mapa.</p></div>
-    <div class="feature-card"><div class="feature-icon" style="background:rgba(255,107,138,0.12);">🔍</div><h3>Búsqueda inteligente</h3><p>Búsqueda geoespacial: encuentra exactamente lo que necesitas cerca de ti o en cualquier parte del mundo.</p></div>
-    <div class="feature-card"><div class="feature-icon" style="background:rgba(124,111,247,0.15);">🎨</div><h3>Economía artesanal</h3><p>Etiquetas especiales para artesanos con historia del creador y fotos del proceso creativo.</p></div>
-    <div class="feature-card"><div class="feature-icon" style="background:rgba(0,212,255,0.12);">🎵</div><h3>Productos digitales</h3><p>Música, beats, diseños, ebooks, software. Portafolios y reproductores integrados.</p></div>
+<div class="divider"></div>
+
+<!-- SOLUCIÓN -->
+<section class="section" id="solucion">
+  <div class="feat-layout">
+    <div class="feat-left">
+      <div class="sec-label">La Solución</div>
+      <h2>El mapa como<br><em>tienda global</em></h2>
+      <p class="sec-desc">Un mapa mundial interactivo donde cualquier persona puede vender, descubrir y comprar usando la ubicación como herramienta principal.</p>
+    </div>
+    <div class="feat-list">
+      <div class="feat-item"><div class="feat-num">01</div><div class="feat-text"><h3>Mapa en tiempo real</h3><p>Ve acceso anticipado en vivo con burbujas, pines y heatmaps de actividad comercial.</p></div></div>
+      <div class="feat-item"><div class="feat-num">02</div><div class="feat-text"><h3>Perfiles y catálogos</h3><p>Perfil completo con catálogo de productos, fotos, historia del creador y reputación.</p></div></div>
+      <div class="feat-item"><div class="feat-num">03</div><div class="feat-text"><h3>Chat instantáneo</h3><p>Negocia precio, coordina entrega y solicita más información sin salir del mapa.</p></div></div>
+      <div class="feat-item"><div class="feat-num">04</div><div class="feat-text"><h3>Búsqueda geoespacial</h3><p>Encuentra exactamente lo que necesitas cerca de ti o en cualquier parte del mundo.</p></div></div>
+      <div class="feat-item"><div class="feat-num">05</div><div class="feat-text"><h3>Economía artesanal</h3><p>Etiquetas especiales para artesanos con historia del creador y proceso creativo.</p></div></div>
+      <div class="feat-item"><div class="feat-num">06</div><div class="feat-text"><h3>Productos digitales</h3><p>Música, beats, diseños, ebooks, software. Portafolios y reproductores integrados.</p></div></div>
+    </div>
   </div>
 </section>
 
-<section>
-  <div class="section-label">Experiencia</div>
-  <h2>Comprar es tan fácil<br>como explorar un mapa</h2>
-  <p class="section-desc">Cuatro pasos que transforman el mapa en tu tienda global.</p>
-  <div class="steps">
-    <div class="step s1"><div class="step-num">01</div><h3>Abre el mapa</h3><p>Ve vendedores activos en tiempo real cerca de ti o en cualquier parte del mundo.</p></div>
-    <div class="step s2"><div class="step-num">02</div><h3>Descubre</h3><p>Explora perfiles, catálogos, fotos y previews de música y productos digitales.</p></div>
-    <div class="step s3"><div class="step-num">03</div><h3>Contacta</h3><p>Chat instantáneo: negocia, coordina entrega, solicita más información.</p></div>
-    <div class="step s4"><div class="step-num">04</div><h3>Compra</h3><p>Agrega al carrito, guarda favoritos. Para digitales: descarga automática.</p></div>
+<div class="divider"></div>
+
+<!-- EXPERIENCIA -->
+<section class="section">
+  <div class="sec-label">Experiencia</div>
+  <h2>Comprar es tan fácil<br><em>como explorar un mapa</em></h2>
+  <p class="sec-desc">Cuatro pasos que transforman el mapa en tu tienda global.</p>
+  <div class="steps-grid">
+    <div class="step-card sc1"><div class="step-n">01</div><h3>Abre el mapa</h3><p>Ve acceso anticipado en tiempo real cerca de ti o en cualquier parte del mundo.</p></div>
+    <div class="step-card sc2"><div class="step-n">02</div><h3>Descubre</h3><p>Explora perfiles, catálogos, fotos y previews de música y productos digitales.</p></div>
+    <div class="step-card sc3"><div class="step-n">03</div><h3>Contacta</h3><p>Chat instantáneo: negocia, coordina entrega, solicita más información.</p></div>
+    <div class="step-card sc4"><div class="step-n">04</div><h3>Compra</h3><p>Agrega al carrito, guarda favoritos. Para digitales: descarga automática.</p></div>
   </div>
 </section>
 
-<section id="ecosistema">
-  <div class="section-label">Ecosistema</div>
-  <h2>Para cada tipo de<br>vendedor y comprador</h2>
-  <p class="section-desc">Cuatro perfiles diseñados para cada necesidad comercial.</p>
+<div class="divider"></div>
+
+<!-- ECOSISTEMA -->
+<section class="section" id="ecosistema">
+  <div class="sec-label">Ecosistema</div>
+  <h2>Para cada tipo de<br><em>vendedor y comprador</em></h2>
   <div class="eco-grid">
-    <div class="eco-card e1"><div class="eco-header">👤</div><div class="eco-body"><div class="eco-badge">Persona</div><h3>Usuario Personal</h3><p>Venta de objetos usados, compras entre personas, artesanos y emprendedores pequeños.</p></div></div>
-    <div class="eco-card e2"><div class="eco-header">🎨</div><div class="eco-body"><div class="eco-badge">Handmade</div><h3>Artesano Handmade</h3><p>Etiqueta especial, historia del creador, fotos del proceso y mejor visibilidad.</p></div></div>
-    <div class="eco-card e3"><div class="eco-header">🎵</div><div class="eco-body"><div class="eco-badge">Digital</div><h3>Creador Digital</h3><p>Música, beats, diseños, ebooks, software. Portafolio y reproductores integrados.</p></div></div>
-    <div class="eco-card e4"><div class="eco-header">🏪</div><div class="eco-body"><div class="eco-badge">Empresa</div><h3>Perfil Comercial</h3><p>Empresas y locales físicos con catálogo profesional, pedidos y estadísticas.</p></div></div>
+    <div class="eco-card ec1"><div class="eco-icon">👤</div><div class="eco-badge">Persona</div><h3>Usuario Personal</h3><p>Venta de objetos usados, compras entre personas, artesanos y emprendedores pequeños.</p></div>
+    <div class="eco-card ec2"><div class="eco-icon">🎨</div><div class="eco-badge">Handmade</div><h3>Artesano Handmade</h3><p>Etiqueta especial, historia del creador, fotos del proceso y mejor visibilidad.</p></div>
+    <div class="eco-card ec3"><div class="eco-icon">🎵</div><div class="eco-badge">Digital</div><h3>Creador Digital</h3><p>Música, beats, diseños, ebooks, software. Portafolio y reproductores integrados.</p></div>
+    <div class="eco-card ec4"><div class="eco-icon">🏪</div><div class="eco-badge">Empresa</div><h3>Perfil Comercial</h3><p>Empresas y locales físicos con catálogo profesional, pedidos y estadísticas.</p></div>
   </div>
 </section>
 
-<section id="tech">
-  <div class="section-label">Tecnología</div>
-  <h2>Stack moderno<br>y escalable</h2>
-  <p class="section-desc">Construido con las mejores tecnologías para garantizar velocidad, escala global y tiempo real.</p>
+<div class="divider"></div>
+
+<!-- TECNOLOGÍA -->
+<section class="section" id="tech">
+  <div class="sec-label">Tecnología</div>
+  <h2>Stack moderno<br><em>y escalable</em></h2>
+  <p class="sec-desc">Construido con las mejores tecnologías para garantizar velocidad, escala global y tiempo real.</p>
   <div class="tech-grid">
-    <div class="tech-card t1"><h3 style="color:#7c6ff7;">Frontend</h3><ul><li>Next.js + React</li><li>TypeScript</li><li>Mobile-first responsive</li></ul></div>
-    <div class="tech-card t2"><h3 style="color:#00d4ff;">Backend</h3><ul><li>Node.js + NestJS</li><li>API REST + WebSockets</li><li>Supabase Realtime</li></ul></div>
-    <div class="tech-card t3"><h3 style="color:#ff6b8a;">Base de Datos</h3><ul><li>PostgreSQL + PostGIS</li><li>Búsqueda geoespacial</li><li>Consultas en tiempo real</li></ul></div>
-    <div class="tech-card t4"><h3 style="color:#00e5a0;">Cloud + Mapas</h3><ul><li>Mapbox GL JS</li><li>AWS / Vercel</li><li>Escalabilidad global</li></ul></div>
+    <div class="tech-card tc1"><h3>Frontend</h3><ul><li>Next.js + React</li><li>TypeScript</li><li>Mobile-first</li></ul></div>
+    <div class="tech-card tc2"><h3>Backend</h3><ul><li>Node.js + NestJS</li><li>API REST + WebSockets</li><li>Supabase Realtime</li></ul></div>
+    <div class="tech-card tc3"><h3>Base de Datos</h3><ul><li>PostgreSQL + PostGIS</li><li>Búsqueda geoespacial</li><li>Tiempo real</li></ul></div>
+    <div class="tech-card tc4"><h3>Cloud + Mapas</h3><ul><li>Mapbox GL JS</li><li>AWS / Vercel</li><li>Escala global</li></ul></div>
   </div>
   <div class="tech-future">
-    <span style="font-size:1.2rem;">🚀</span>
-    <span>Preparado para: <strong style="color:#e8eaf0;">IA de recomendaciones · Pagos integrados · IoT · Streaming · Blockchain</strong></span>
+    <span>🚀</span>
+    <span>Preparado para — <strong style="color:var(--text);font-weight:400;">IA · Pagos integrados · IoT · Streaming · Blockchain</strong></span>
   </div>
 </section>
 
+<!-- CTA -->
 <div class="cta-section">
   <div class="cta-inner">
-    <div class="section-label" style="text-align:center;">Visión</div>
-    <h2>El Google Maps del<br><span style="color:#7c6ff7;">comercio humano</span></h2>
-    <p>Un ecosistema vivo, humano y global donde cualquier persona puede participar del comercio usando solo su ubicación.</p>
-    <div class="email-form">
-      <input type="email" class="email-input" placeholder="tu@email.com">
-      <button class="btn-primary" onclick="alert('¡Gracias! Te notificaremos cuando lancemos.')">Notifícame</button>
-    </div>
-    <p class="cta-domain">Próximamente en <strong>marketsmaps.com</strong></p>
+    <div class="sec-label" style="justify-content:center;">Únete</div>
+    <h2>El map de<br><em>los negocios</em></h2>
+    <p>Sé de los primeros en unirte. Te enviaremos novedades exclusivas y acceso anticipado a la plataforma.</p>
+    <form id="betaForm" action="https://formspree.io/f/TU_ID_AQUI" method="POST">
+      <div class="form-stack">
+        <input type="text" name="name" class="f-name" placeholder="Tu nombre" required>
+        <div class="form-row">
+          <input type="email" name="email" class="f-input" placeholder="tu@email.com" required>
+          <button type="submit" class="btn-submit">Notifícame</button>
+        </div>
+        <input type="hidden" name="_subject" value="¡Nuevo registro en MarketsMaps beta!">
+      </div>
+      <div class="form-success" id="formSuccess">
+        ✓ &nbsp;Gracias. Te contactaremos pronto con acceso exclusivo a MarketsMaps.
+      </div>
+    </form>
+    <p class="cta-domain">Próximamente — <strong>marketsmaps.com</strong></p>
   </div>
 </div>
 
+<!-- FOOTER -->
 <footer>
-  <div class="logo"><span>Markets</span><span>Maps</span></div>
-  <p>© 2025 MarketsMaps — Plataforma Global de Comercio · Todos los derechos reservados</p>
+  <div class="f-logo">Markets<em>Maps</em></div>
+  <p>© 2025 MarketsMaps — Plataforma Global de Comercio</p>
 </footer>
 
+<script>
+document.getElementById('betaForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const form = e.target;
+  const data = new FormData(form);
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST', body: data,
+      headers: { 'Accept': 'application/json' }
+    });
+    if (res.ok) {
+      form.reset();
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+  } catch(err) {
+    alert('Hubo un error. Intenta nuevamente.');
+  }
+});
+</script>
 </body>
 </html>
